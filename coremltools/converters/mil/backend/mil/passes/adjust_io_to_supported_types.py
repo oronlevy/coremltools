@@ -87,6 +87,7 @@ def _get_io_supported_types(opset_version: target, input_types: Tuple["InputType
     if opset_version is not None and opset_version >= target.iOS16:
         supported_types.add(types.fp16)
     if opset_version is not None and opset_version >= target.iOS17:
+        supported_types.add(types.uint16)
         if any(map(lambda t: isinstance(t, ImageType) and t.grayscale_use_uint8,
                    input_types)):
             supported_types.add(types.uint8)

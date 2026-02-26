@@ -111,6 +111,7 @@ message ArrayFeatureType {
         INT32 = 131104;  // 0x20000 | 32
         INT8  = 131080;  // 0x20000 |  8
         FLOAT16 = 65552; // 0x10000 | 16
+        UINT16 = 196624; // 0x30000 | 16
     }
 
     // The required or default shape

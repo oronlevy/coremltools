@@ -155,12 +155,13 @@ enum ArrayFeatureType_ArrayDataType : int {
   ArrayFeatureType_ArrayDataType_INT32 = 131104,
   ArrayFeatureType_ArrayDataType_INT8 = 131080,
   ArrayFeatureType_ArrayDataType_FLOAT16 = 65552,
+  ArrayFeatureType_ArrayDataType_UINT16 = 196624,
   ArrayFeatureType_ArrayDataType_ArrayFeatureType_ArrayDataType_INT_MIN_SENTINEL_DO_NOT_USE_ = std::numeric_limits<int32_t>::min(),
   ArrayFeatureType_ArrayDataType_ArrayFeatureType_ArrayDataType_INT_MAX_SENTINEL_DO_NOT_USE_ = std::numeric_limits<int32_t>::max()
 };
 bool ArrayFeatureType_ArrayDataType_IsValid(int value);
 constexpr ArrayFeatureType_ArrayDataType ArrayFeatureType_ArrayDataType_ArrayDataType_MIN = ArrayFeatureType_ArrayDataType_INVALID_ARRAY_DATA_TYPE;
-constexpr ArrayFeatureType_ArrayDataType ArrayFeatureType_ArrayDataType_ArrayDataType_MAX = ArrayFeatureType_ArrayDataType_INT32;
+constexpr ArrayFeatureType_ArrayDataType ArrayFeatureType_ArrayDataType_ArrayDataType_MAX = ArrayFeatureType_ArrayDataType_UINT16;
 constexpr int ArrayFeatureType_ArrayDataType_ArrayDataType_ARRAYSIZE = ArrayFeatureType_ArrayDataType_ArrayDataType_MAX + 1;
 
 const std::string& ArrayFeatureType_ArrayDataType_Name(ArrayFeatureType_ArrayDataType value);
@@ -1908,6 +1909,8 @@ class ArrayFeatureType final :
     ArrayFeatureType_ArrayDataType_INT8;
   static constexpr ArrayDataType FLOAT16 =
     ArrayFeatureType_ArrayDataType_FLOAT16;
+  static constexpr ArrayDataType UINT16 =
+    ArrayFeatureType_ArrayDataType_UINT16;
   static inline bool ArrayDataType_IsValid(int value) {
     return ArrayFeatureType_ArrayDataType_IsValid(value);
   }

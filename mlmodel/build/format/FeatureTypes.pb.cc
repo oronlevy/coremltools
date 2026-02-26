@@ -303,13 +303,14 @@ bool ArrayFeatureType_ArrayDataType_IsValid(int value) {
     case 65600:
     case 131080:
     case 131104:
+    case 196624:
       return true;
     default:
       return false;
   }
 }
 
-static ::PROTOBUF_NAMESPACE_ID::internal::ExplicitlyConstructed<std::string> ArrayFeatureType_ArrayDataType_strings[6] = {};
+static ::PROTOBUF_NAMESPACE_ID::internal::ExplicitlyConstructed<std::string> ArrayFeatureType_ArrayDataType_strings[7] = {};
 
 static const char ArrayFeatureType_ArrayDataType_names[] =
   "DOUBLE"
@@ -317,7 +318,8 @@ static const char ArrayFeatureType_ArrayDataType_names[] =
   "FLOAT32"
   "INT32"
   "INT8"
-  "INVALID_ARRAY_DATA_TYPE";
+  "INVALID_ARRAY_DATA_TYPE"
+  "UINT16";
 
 static const ::PROTOBUF_NAMESPACE_ID::internal::EnumEntry ArrayFeatureType_ArrayDataType_entries[] = {
   { {ArrayFeatureType_ArrayDataType_names + 0, 6}, 65600 },
@@ -326,6 +328,7 @@ static const ::PROTOBUF_NAMESPACE_ID::internal::EnumEntry ArrayFeatureType_Array
   { {ArrayFeatureType_ArrayDataType_names + 20, 5}, 131104 },
   { {ArrayFeatureType_ArrayDataType_names + 25, 4}, 131080 },
   { {ArrayFeatureType_ArrayDataType_names + 29, 23}, 0 },
+  { {ArrayFeatureType_ArrayDataType_names + 52, 6}, 196624 },
 };
 
 static const int ArrayFeatureType_ArrayDataType_entries_by_number[] = {
@@ -335,6 +338,7 @@ static const int ArrayFeatureType_ArrayDataType_entries_by_number[] = {
   0, // 65600 -> DOUBLE
   4, // 131080 -> INT8
   3, // 131104 -> INT32
+  6, // 196624 -> UINT16
 };
 
 const std::string& ArrayFeatureType_ArrayDataType_Name(
@@ -343,12 +347,12 @@ const std::string& ArrayFeatureType_ArrayDataType_Name(
       ::PROTOBUF_NAMESPACE_ID::internal::InitializeEnumStrings(
           ArrayFeatureType_ArrayDataType_entries,
           ArrayFeatureType_ArrayDataType_entries_by_number,
-          6, ArrayFeatureType_ArrayDataType_strings);
+          7, ArrayFeatureType_ArrayDataType_strings);
   (void) dummy;
   int idx = ::PROTOBUF_NAMESPACE_ID::internal::LookUpEnumName(
       ArrayFeatureType_ArrayDataType_entries,
       ArrayFeatureType_ArrayDataType_entries_by_number,
-      6, value);
+      7, value);
   return idx == -1 ? ::PROTOBUF_NAMESPACE_ID::internal::GetEmptyString() :
                      ArrayFeatureType_ArrayDataType_strings[idx].get();
 }
@@ -356,7 +360,7 @@ bool ArrayFeatureType_ArrayDataType_Parse(
     ::PROTOBUF_NAMESPACE_ID::ConstStringParam name, ArrayFeatureType_ArrayDataType* value) {
   int int_value;
   bool success = ::PROTOBUF_NAMESPACE_ID::internal::LookUpEnumValue(
-      ArrayFeatureType_ArrayDataType_entries, 6, name, &int_value);
+      ArrayFeatureType_ArrayDataType_entries, 7, name, &int_value);
   if (success) {
     *value = static_cast<ArrayFeatureType_ArrayDataType>(int_value);
   }
@@ -369,6 +373,7 @@ constexpr ArrayFeatureType_ArrayDataType ArrayFeatureType::DOUBLE;
 constexpr ArrayFeatureType_ArrayDataType ArrayFeatureType::INT32;
 constexpr ArrayFeatureType_ArrayDataType ArrayFeatureType::INT8;
 constexpr ArrayFeatureType_ArrayDataType ArrayFeatureType::FLOAT16;
+constexpr ArrayFeatureType_ArrayDataType ArrayFeatureType::UINT16;
 constexpr ArrayFeatureType_ArrayDataType ArrayFeatureType::ArrayDataType_MIN;
 constexpr ArrayFeatureType_ArrayDataType ArrayFeatureType::ArrayDataType_MAX;
 constexpr int ArrayFeatureType::ArrayDataType_ARRAYSIZE;

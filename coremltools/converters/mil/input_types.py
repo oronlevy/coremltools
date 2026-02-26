@@ -232,12 +232,17 @@ class TensorType(InputType):
                 _logger.warning(
                     "A dtype of int8 will only work with a minimum_deployment_target iOS26 or higher."
                 )
+            if dtype in (types.uint16, np.uint16):
+                _logger.warning(
+                    "A dtype of uint16 will only work with a minimum_deployment_target iOS17 or higher."
+                )
 
             if types.is_builtin(dtype):
                 self.dtype = dtype
                 if dtype not in (
                     types.int8,
                     types.uint8,
+                    types.uint16,
                     types.fp16,
                     types.fp32,
                     types.fp64,
@@ -260,6 +265,7 @@ class TensorType(InputType):
                     np.float64,
                     float,
                     np.int8,
+                    np.uint16,
                     np.int32,
                     np.int64,
                     int,

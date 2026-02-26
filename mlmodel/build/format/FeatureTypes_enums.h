@@ -34,6 +34,7 @@ enum MLArrayDataType: int {
     MLArrayDataTypeINT32 = 131104,
     MLArrayDataTypeINT8 = 131080,
     MLArrayDataTypeFLOAT16 = 65552,
+    MLArrayDataTypeUINT16 = 196624,
 };
 
 enum MLArrayFeatureTypeShapeFlexibility: int {

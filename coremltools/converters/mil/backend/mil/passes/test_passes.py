@@ -329,6 +329,62 @@ class TestAdjustToSupportedTypes:
             # Before IOS17, the int16 is not supported in Runtime, so there is no cast inserted.
             assert get_op_types_in_program(prog) == []
 
+    @pytest.mark.parametrize(
+        "opset_version",
+        [None, target.iOS17],
+    )
+    def test_uint16_input(self, opset_version):
+        """
+        Input graph:
+            func main(uint16 x) {
+            ....
+            } -> (x)
+
+        Before IOS17, it becomes
+            func main(int32 x) {
+            ....
+            } -> (x)
+
+        In IOS17+, uint16 is now a supported I/O type, so it remains unchanged:
+            func main(uint16 x) {
+            ....
+            } -> (x)
+        """
+
+        @mb.program(
+            input_specs=[mb.TensorSpec(shape=(1, 1, 1, 1), dtype=types.uint16)],
+            opset_version=opset_version,
+        )
+        def prog(x):
+            return x
+
+        prev_prog, prev_block, block = apply_pass_and_basic_check(
+            prog,
+            "mil_backend::adjust_io_to_supported_types",
+            skip_output_type_check=True,
+            skip_input_type_check=True,
+        )
+
+        prev_inputs = list(prev_block.inputs.items())
+        inputs = list(block.inputs.items())
+        prev_outputs = prev_block.outputs
+        outputs = block.outputs
+        assert prev_inputs[0][1].dtype == types.uint16
+        assert prev_outputs[0].dtype == types.uint16
+        assert prev_inputs[0][1].name == inputs[0][1].name
+        assert outputs[0].name == prev_outputs[0].name
+
+        if opset_version and opset_version >= target.iOS17:
+            # In iOS17+, uint16 is a supported I/O type, so no conversion needed.
+            assert inputs[0][1].dtype == types.uint16
+            assert outputs[0].dtype == types.uint16
+            assert get_op_types_in_program(prog) == []
+        else:
+            # Before iOS17, uint16 is not supported, so it's converted to int32.
+            assert inputs[0][1].dtype == types.int32
+            assert outputs[0].dtype == types.int32
+            assert get_op_types_in_program(prog) == []
+
     def test_subblock(self):
         """
         Input graph:

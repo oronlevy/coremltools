@@ -100,6 +100,9 @@ MIL_DTYPE_TO_TORCH_DTYPE = {
     types.int16: torch.int16,
     types.int32: torch.int32,
 }
+# torch.uint16 was added in PyTorch 2.3
+if hasattr(torch, "uint16"):
+    MIL_DTYPE_TO_TORCH_DTYPE[types.uint16] = torch.uint16
 
 TORCH_DTYPE_TO_MIL_DTYPE = {v: k for k, v in MIL_DTYPE_TO_TORCH_DTYPE.items()}
 TORCH_DTYPE_TO_MIL_DTYPE[torch.int64] = types.int32
